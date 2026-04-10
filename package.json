@@ -2,16 +2,32 @@
   "name": "reddit",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "dist/index.js",
   "scripts": {
     "watch": "tsc -w",
-    "start": "ts-node src/index.ts"
+    "dev": "nodemon --exec ts-node src/index.ts",
+    "start": "node dist/index.js",
+    "build": "tsc"
+  },
+  "ts-node": {
+    "esm": false
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "@types/node": "^25.5.2",
+    "@types/pg": "^8.20.0",
+    "nodemon": "^3.1.14",
+    "ts-node": "^10.9.2",
     "typescript": "^6.0.2"
+  },
+  "dependencies": {
+    "@mikro-orm/cli": "^7.0.9",
+    "@mikro-orm/core": "^7.0.9",
+    "@mikro-orm/migrations": "^7.0.9",
+    "@mikro-orm/postgresql": "^7.0.9",
+    "dotenv": "^17.4.1",
+    "pg": "^8.20.0"
   }
 }
